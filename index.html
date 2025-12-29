@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriSafe Frontend</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        h1 {
+            color: green;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 200px;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkgreen;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            width: 300px;
+            margin-bottom: 20px;
+        }
+        pre {
+            background: #eee;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌾 AgriSafe Frontend</h1>
+
+<div class="box">
+    <h3>Add Farmer</h3>
+    <input type="text" id="name" placeholder="Farmer Name"><br>
+    <input type="text" id="crop" placeholder="Crop"><br>
+    <input type="text" id="soil" placeholder="Soil Type"><br>
+    <input type="text" id="season" placeholder="Season"><br>
+    <button onclick="addFarmer()">Add Farmer</button>
+    <p id="addResult"></p>
+</div>
+
+<div class="box">
+    <h3>View Farmers</h3>
+    <button onclick="getFarmers()">Get Farmers</button>
+    <pre id="farmersData"></pre>
+</div>
+
+<script>
+    const backendURL = "http://127.0.0.1:5000";
+
+    function addFarmer() {
+        const data = {
+            name: document.getElementById("name").value,
+            crop: document.getElementById("crop").value,
+            soil: document.getElementById("soil").value,
+            season: document.getElementById("season").value
+        };
+
+        fetch(backendURL + "/add-farmer", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(result => {
+            document.getElementById("addResult").innerText = result.message;
+        })
+        .catch(() => {
+            document.getElementById("addResult").innerText = "Error connecting to backend";
+        });
+    }
+
+    function getFarmers() {
+        fetch(backendURL + "/farmers")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("farmersData").textContent =
+                JSON.stringify(data, null, 2);
+        })
+        .catch(() => {
+            document.getElementById("farmersData").textContent =
+                "Error fetching data";
+        });
+    }
+</script>
+
+</body>
+</html>

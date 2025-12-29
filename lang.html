@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgriSafe – Agriculture & Rural Safety</title>
+
+<style>
+html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:Arial,sans-serif;
+}
+.page{
+    display:none;
+    height:100vh;
+    color:white;
+    text-align:center;
+    position:relative;
+}
+
+/* LANGUAGE BAR */
+.language-box{
+    position:absolute;
+    top:15px;
+    right:20px;
+    z-index:1000;
+}
+.language-box select{
+    padding:12px 18px;
+    font-size:16px;
+    border-radius:0;
+    border:2px solid #000;
+    background:#fff;
+    color:#000;
+    font-weight:bold;
+}
+
+/* PAGE 1 */
+#page1{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    background:url("https://wallpapercave.com/wp/wp1886380.jpg") center/cover;
+}
+.enter-btn{
+    padding:18px 60px;
+    font-size:22px;
+    border-radius:30px;
+    border:none;
+    background:green;
+    color:white;
+    cursor:pointer;
+    animation:blink 1.5s infinite;
+    margin-bottom:60px;
+}
+@keyframes blink{
+    0%,50%,100%{opacity:1;}
+    25%,75%{opacity:.5;}
+}
+
+/* PAGE 2 */
+#page2{
+    background:url("https://img.freepik.com/premium-photo/concept-growing-crops-using-ai-farming-system-uses-artificial-intelligence-optimize-work_1006821-4087.jpg") center/cover;
+    padding-top:40px;
+}
+.options{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:80px;
+    flex-wrap:wrap;
+}
+.option{
+    width:260px;
+    background:rgba(0,0,0,.6);
+    border-radius:15px;
+    cursor:pointer;
+}
+.option img{
+    width:100%;
+    height:160px;
+    border-radius:15px 15px 0 0;
+}
+.option h3{padding:10px;}
+
+/* PAGE 3 */
+#page3{
+    background-size:cover;
+    background-position:center;
+}
+.info-box{
+    padding-top:30px;
+}
+.tokens{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px;
+}
+.token{
+    background:rgba(0,0,0,.6);
+    padding:8px 14px;
+    border-radius:20px;
+}
+button{
+    padding:10px 18px;
+    margin:8px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    background:#2e7d32;
+    color:white;
+}
+select{
+    padding:10px;
+    margin:8px;
+    border-radius:10px;
+}
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:rgba(0,0,0,.6);
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="language-box">
+<select onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="te">తెలుగు</option>
+</select>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<button class="enter-btn" id="enterBtn" onclick="goPage2()">ENTER</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<button onclick="backToHome()" id="backBtn">⬅ Back</button>
+<div class="options">
+<div class="option" onclick="goPage3('safety')">
+<img src="https://cdn.tractorkarvan.com/images/Blogs/types-and-uses-of-agriculture-sensors-in-india/Agricultural-Sensors-Blog.jpg">
+<h3 id="optSafety"></h3>
+</div>
+<div class="option" onclick="goPage3('weather')">
+<img src="https://png.pngtree.com/background/20230525/original/pngtree-four-different-images-of-different-weather-conditions-picture-image_2733876.jpg">
+<h3 id="optWeather"></h3>
+</div>
+<div class="option" onclick="goPage3('risk')">
+<img src="https://datasurfr.ai/wp-content/uploads/2025/10/Denmark-Bans-Civilian-Drone-Flights-2025-10-30T125622.997.jpg">
+<h3 id="optRisk"></h3>
+</div>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="info-box">
+<button onclick="backToHome()" id="homeBtn"></button>
+<button onclick="backToOptions()" id="optBtn"></button>
+<h2 id="moduleTitle"></h2>
+
+<div class="tokens" id="tokenBox"></div>
+
+<select id="time">
+<option>Day</option><option>Night</option>
+</select>
+<select id="weather">
+<option>Normal</option><option>Rainy</option>
+</select>
+<select id="location">
+<option>Open Field</option>
+<option>Near Bushes</option>
+<option>Waterlogged Area</option>
+</select>
+<br>
+<button onclick="showResult()" id="analysisBtn"></button>
+<div class="result" id="result"></div>
+</div>
+</div>
+
+<script>
+const langData={
+en:{enter:"ENTER",back:"Back",home:"Home",options:"Options",
+safety:"Farmer Safety & Snakebite",weather:"Crop & Weather Decision",risk:"Risk Alerts",
+analysis:"Get Analysis",
+high:"High risk detected. Avoid field work.",
+low:"Low risk. Normal activities are safe.",
+tokens:{
+safety:["Snakebite Risk","Night Work","Rainy Conditions","Protective Gear","Emergency Care"],
+weather:["Rainfall Impact","Crop Health","Drainage","Sowing Time","Yield Protection"],
+risk:["Accident Risk","Unsafe Terrain","Waterlogging","Equipment Safety","Preventive Action"]
+}},
+hi:{enter:"प्रवेश करें",back:"वापस",home:"होम",options:"विकल्प",
+safety:"किसान सुरक्षा और सर्पदंश",weather:"फसल और मौसम निर्णय",risk:"जोखिम चेतावनी",
+analysis:"विश्लेषण करें",
+high:"उच्च जोखिम है। खेत में न जाएं।",
+low:"कम जोखिम है। कार्य सुरक्षित हैं।",
+tokens:{
+safety:["सर्पदंश जोखिम","रात्रि कार्य","बारिश स्थिति","सुरक्षा उपकरण","आपात देखभाल"],
+weather:["वर्षा प्रभाव","फसल स्वास्थ्य","जल निकासी","बुवाई समय","उपज सुरक्षा"],
+risk:["दुर्घटना जोखिम","असुरक्षित भूमि","जलभराव","उपकरण सुरक्षा","रोकथाम उपाय"]
+}},
+te:{enter:"ప్రవేశించండి",back:"వెనుకకు",home:"హోమ్",options:"ఎంపికలు",
+safety:"రైతు భద్రత & పాము కాటు",weather:"పంట & వాతావరణ నిర్ణయం",risk:"ప్రమాద హెచ్చరికలు",
+analysis:"విశ్లేషణ పొందండి",
+high:"అధిక ప్రమాదం ఉంది. పొలానికి వెళ్లవద్దు.",
+low:"తక్కువ ప్రమాదం. పనులు సురక్షితం.",
+tokens:{
+safety:["పాము కాటు ప్రమాదం","రాత్రి పని","వర్ష పరిస్థితులు","రక్షణ పరికరాలు","అత్యవసర చికిత్స"],
+weather:["వర్ష ప్రభావం","పంట ఆరోగ్యం","నీటి పారుదల","విత్తే సమయం","దిగుబడి రక్షణ"],
+risk:["అపఘాత ప్రమాదం","అసురక్షిత భూమి","నీటి నిల్వ","పరికర భద్రత","నివారణ చర్యలు"]
+}}
+};
+
+let currentLang="en",currentModule="";
+
+page1.style.display="flex";
+changeLanguage("en");
+
+function changeLanguage(l){
+currentLang=l;
+enterBtn.innerText=langData[l].enter;
+backBtn.innerText="⬅ "+langData[l].back;
+homeBtn.innerText="⬅ "+langData[l].home;
+optBtn.innerText="⬅ "+langData[l].options;
+optSafety.innerText=langData[l].safety;
+optWeather.innerText=langData[l].weather;
+optRisk.innerText=langData[l].risk;
+analysisBtn.innerText=langData[l].analysis;
+if(currentModule)updatePage3(currentModule);
+}
+function goPage2(){page1.style.display="none";page2.style.display="block";}
+function backToHome(){page3.style.display="none";page2.style.display="none";page1.style.display="flex";}
+function backToOptions(){page3.style.display="none";page2.style.display="block";}
+function goPage3(t){currentModule=t;page2.style.display="none";page3.style.display="block";updatePage3(t);}
+function updatePage3(t){
+tokenBox.innerHTML="";result.innerHTML="";
+moduleTitle.innerText=langData[currentLang][t];
+page3.style.backgroundImage=
+t==="safety"?"url('https://media.licdn.com/dms/image/v2/D5612AQHNzd_1D7a4WA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1675091456551')":
+t==="weather"?"url('https://www.azolifesciences.com/image-handler/ts/20201016054705/ri/673/picture/2020/10/shutterstock_1660865671.jpg')":
+"url('https://img.freepik.com/premium-photo/futuristic-dashboard-with-realtime-data-analytics-displaying-key-risk-indicators-their_216520-89222.jpg')";
+langData[currentLang].tokens[t].forEach(x=>{
+let d=document.createElement("div");d.className="token";d.innerText=x;tokenBox.appendChild(d);
+});
+}
+function showResult(){
+result.innerText=(time.value==="Night"&&weather.value==="Rainy")?langData[currentLang].high:langData[currentLang].low;
+}
+</script>
+
+</body>
+</html>

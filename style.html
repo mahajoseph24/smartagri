@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgriSafe – Agriculture & Rural Safety</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* Common page styles */
+.page {
+    display: none;
+    height: 100vh;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+/* PAGE 1 */
+#page1 {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* button lower */
+    background: url("https://wallpapercave.com/wp/wp1886380.jpg") center/cover;
+}
+
+.enter-btn {
+    padding: 18px 60px;
+    font-size: 22px;
+    border-radius: 30px;
+    border: none;
+    background: green;
+    color: white;
+    cursor: pointer;
+    animation: blink 1.5s infinite; /* blinking */
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.5; }
+}
+
+/* Click overlay animation for page 1 */
+.page1-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    pointer-events: none;
+    animation: flash 0.5s forwards;
+}
+
+@keyframes flash {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* PAGE 2 */
+#page2 {
+    background: url("https://img.freepik.com/premium-photo/concept-growing-crops-using-ai-farming-system-uses-artificial-intelligence-optimize-work_1006821-4087.jpg") center/cover;
+    padding-top: 20px;
+}
+
+.search-box {
+    width: 60%;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.option {
+    width: 260px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.option img {
+    width: 100%;
+    height: 160px;
+    border-radius: 15px 15px 0 0;
+}
+
+.option h3 {
+    padding: 10px;
+}
+
+/* PAGE 3 */
+#page3 {
+    padding-top: 30px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* INFO BOX */
+.info-box {
+    background: transparent;
+    width: 90%;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+/* buttons */
+button {
+    padding: 10px 18px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #2e7d32;
+    color: white;
+}
+
+select {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 10px;
+}
+
+.result {
+    background: rgba(0,0,0,0.6);
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <button class="enter-btn" onclick="goPage2()">ENTER</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <button onclick="backToHome()">⬅ Back</button><br><br>
+    <input class="search-box" placeholder="Search your problem (snakebite, rain, risk...)">
+
+    <div class="options">
+        <div class="option" onclick="goPage3('Farmer Safety')">
+            <img src="https://cdn.tractorkarvan.com/images/Blogs/types-and-uses-of-agriculture-sensors-in-india/Agricultural-Sensors-Blog.jpg">
+            <h3>Farmer Safety & Snakebite</h3>
+        </div>
+
+        <div class="option" onclick="goPage3('Crop Weather')">
+            <img src="https://png.pngtree.com/background/20230525/original/pngtree-four-different-images-of-different-weather-conditions-picture-image_2733876.jpg">
+            <h3>Crop & Weather Decision</h3>
+        </div>
+
+        <div class="option" onclick="goPage3('Risk Alerts')">
+            <img src="https://datasurfr.ai/wp-content/uploads/2025/10/Denmark-Bans-Civilian-Drone-Flights-2025-10-30T125622.997.jpg">
+            <h3>Risk Alerts</h3>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div class="info-box">
+
+        <button onclick="backToHome()">⬅ Home</button>
+        <button onclick="backToOptions()">⬅ Options</button>
+
+        <h2 id="moduleTitle"></h2>
+
+        <input id="searchText" placeholder="Search safety information..."
+               style="width:80%;padding:10px;border-radius:20px;border:none;">
+        <br><br>
+        <button onclick="searchInfo()">Search Online</button>
+
+        <hr>
+
+        <select id="time">
+            <option>Day</option>
+            <option>Night</option>
+        </select>
+
+        <select id="weather">
+            <option>Normal</option>
+            <option>Rainy</option>
+        </select>
+
+        <select id="location">
+            <option>Open Field</option>
+            <option>Near Bushes</option>
+            <option>Waterlogged Area</option>
+        </select>
+
+        <br>
+        <button onclick="showResult()">Get Analysis</button>
+
+        <div class="result" id="result"></div>
+    </div>
+</div>
+
+<script>
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+const moduleTitle = document.getElementById("moduleTitle");
+const result = document.getElementById("result");
+const searchText = document.getElementById("searchText");
+
+page1.style.display = "flex";
+
+function goPage2() {
+    page1.style.display = "none";
+    page2.style.display = "block";
+}
+
+function goPage3(type) {
+    page2.style.display = "none";
+    page3.style.display = "block";
+    moduleTitle.innerText = type;
+    result.innerHTML = "";
+
+    // Change background based on option
+    if (type === "Farmer Safety") {
+        page3.style.backgroundImage =
+            "url('https://media.licdn.com/dms/image/v2/D5612AQHNzd_1D7a4WA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1675091456551?e=2147483647&v=beta&t=TOaddtRMvH3xPImi45DmVMw0D0ZbY1f9-RjGNIILHlU')";
+    } else if (type === "Crop Weather") {
+        page3.style.backgroundImage =
+            "url('https://img.freepik.com/premium-photo/agriculture-rain-crop_87720-96759.jpg')";
+    } else if (type === "Risk Alerts") {
+        page3.style.backgroundImage =
+            "url('https://img.freepik.com/premium-photo/futuristic-dashboard-with-realtime-data-analytics-displaying-key-risk-indicators-their_216520-89222.jpg?w=2000')";
+    }
+}
+
+function backToHome() {
+    page3.style.display = "none";
+    page2.style.display = "none";
+    page1.style.display = "flex";
+}
+
+function backToOptions() {
+    page3.style.display = "none";
+    page2.style.display = "block";
+}
+
+function searchInfo() {
+    let q = searchText.value;
+    if (q === "") {
+        alert("Enter search text");
+        return;
+    }
+    window.open("https://www.google.com/search?q=" + q + "+farmer+safety");
+}
+
+function showResult() {
+    if (time.value === "Night" && weather.value === "Rainy" && location.value !== "Open Field") {
+        result.innerHTML =
+            "⚠️ HIGH RISK<br>• Snakebite probability high<br>• Avoid field work<br>• Use torch and boots";
+    } else {
+        result.innerHTML =
+            "✅ LOW RISK<br>• Safe to work<br>• Follow basic safety rules";
+    }
+}
+
+// Page 1 click animation
+page1.addEventListener('click', function(e) {
+    // Skip if clicking the button
+    if(e.target.classList.contains('enter-btn')) return;
+
+    const overlay = document.createElement('div');
+    overlay.classList.add('page1-overlay');
+    page1.appendChild(overlay);
+    overlay.addEventListener('animationend', () => overlay.remove());
+});
+</script>
+
+</body>
+</html>

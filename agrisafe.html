@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgriSafe – Agriculture & Rural Safety</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* COMMON */
+.page {
+    display: none;
+    height: 100vh;
+    color: white;
+    text-align: center;
+}
+
+/* PAGE 1 – HOME */
+#page1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("https://tse3.mm.bing.net/th/id/OIP.Yw44xL5q8bzfo4OMwCAu9QHaEK") center/cover;
+}
+
+.enter-btn {
+    padding: 18px 60px;
+    font-size: 22px;
+    border-radius: 30px;
+    border: none;
+    background: #2e7d32;
+    color: white;
+    cursor: pointer;
+}
+
+/* PAGE 2 – OPTIONS */
+#page2 {
+    background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") center/cover;
+    padding-top: 30px;
+}
+
+.search-box {
+    width: 60%;
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    z-index: 10;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.option {
+    width: 260px;
+    background: rgba(0,0,0,0.65);
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.option img {
+    width: 100%;
+    height: 160px;
+    border-radius: 15px 15px 0 0;
+}
+
+.option h3 {
+    padding: 10px;
+}
+
+/* PAGE 3 – SINGLE CLEAN BACKGROUND */
+#page3 {
+    background: url("https://images.unsplash.com/photo-1523348837708-15d4a09cfac2") center/cover no-repeat;
+    padding-top: 20px;
+}
+
+/* CONTENT WITHOUT WHITE BOX */
+.content {
+    width: 90%;
+    margin: auto;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #2e7d32;
+    color: white;
+    cursor: pointer;
+    margin: 8px;
+}
+
+select {
+    padding: 10px;
+    border-radius: 15px;
+    margin: 6px;
+}
+
+/* RESULT BAR */
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.65);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <button class="enter-btn" onclick="goPage2()">ENTER</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <button onclick="backToHome()">⬅ Back</button><br><br>
+
+    <input id="searchText" class="search-box" type="text"
+           placeholder="Search your problem (snakebite, tractor accident...)">
+    <br><br>
+    <button onclick="searchInfo()">Search Online</button>
+
+    <div class="options">
+        <div class="option" onclick="goPage3('Farmer Safety')">
+            <img src="https://cdn.tractorkarvan.com/images/Blogs/types-and-uses-of-agriculture-sensors-in-india/Agricultural-Sensors-Blog.jpg">
+            <h3>Farmer Safety & Snakebite</h3>
+        </div>
+
+        <div class="option" onclick="goPage3('Crop Weather')">
+            <img src="https://cdn.wallpapersafari.com/45/35/MyTAvF.jpg">
+            <h3>Crop & Weather Decision</h3>
+        </div>
+
+        <div class="option" onclick="goPage3('Risk Alerts')">
+            <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d">
+            <h3>Risk Alerts</h3>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div class="content">
+
+        <button onclick="backToHome()">⬅ Home</button>
+        <button onclick="backToOptions()">⬅ Options</button>
+
+        <h1 id="moduleTitle"></h1>
+
+        <input id="searchText2" class="search-box" type="text"
+               placeholder="Search safety information...">
+        <br><br>
+        <button onclick="searchInfo2()">Search Online</button>
+
+        <hr>
+
+        <select id="time">
+            <option>Day</option>
+            <option>Night</option>
+        </select>
+
+        <select id="weather">
+            <option>Normal</option>
+            <option>Rainy</option>
+        </select>
+
+        <select id="location">
+            <option>Open Field</option>
+            <option>Near Bushes</option>
+            <option>Waterlogged Area</option>
+        </select>
+
+        <br>
+        <button onclick="showResult()">Get Analysis</button>
+
+        <div class="result" id="result"></div>
+    </div>
+</div>
+
+<script>
+page1.style.display = "flex";
+let currentModule = "";
+
+/* NAVIGATION */
+function goPage2() {
+    page1.style.display = "none";
+    page2.style.display = "block";
+}
+
+function goPage3(type) {
+    currentModule = type;
+    page2.style.display = "none";
+    page3.style.display = "block";
+    moduleTitle.innerText = type;
+    result.innerHTML = "";
+}
+
+function backToHome() {
+    page1.style.display = "flex";
+    page2.style.display = "none";
+    page3.style.display = "none";
+}
+
+function backToOptions() {
+    page3.style.display = "none";
+    page2.style.display = "block";
+}
+
+/* SEARCH */
+function searchInfo() {
+    const q = searchText.value.trim();
+    if (!q) return alert("Enter search text");
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(q + " agriculture safety"));
+}
+
+function searchInfo2() {
+    const q = searchText2.value.trim();
+    if (!q) return alert("Enter search text");
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(q + " " + currentModule));
+}
+
+/* DIFFERENT LOGIC FOR EACH OPTION */
+function showResult() {
+
+    if (currentModule === "Farmer Safety") {
+        if (time.value === "Night" && weather.value === "Rainy") {
+            result.innerHTML =
+                "⚠️ HIGH SNAKEBITE RISK<br>• Avoid field work<br>• Use boots & torch<br>• Keep antivenom contact";
+        } else {
+            result.innerHTML =
+                "✅ LOW SNAKEBITE RISK<br>• Wear protective gear<br>• Stay alert";
+        }
+    }
+
+    if (currentModule === "Crop Weather") {
+        if (weather.value === "Rainy") {
+            result.innerHTML =
+                "🌧️ WEATHER ALERT<br>• Delay sowing<br>• Improve drainage<br>• Monitor soil moisture";
+        } else {
+            result.innerHTML =
+                "🌤️ GOOD CONDITIONS<br>• Suitable for farming activities";
+        }
+    }
+
+    if (currentModule === "Risk Alerts") {
+        if (location.value !== "Open Field") {
+            result.innerHTML =
+                "🚨 LOCATION RISK<br>• Slippery surface<br>• Machinery accidents possible<br>• Work cautiously";
+        } else {
+            result.innerHTML =
+                "✅ SAFE LOCATION<br>• Low accident probability";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
